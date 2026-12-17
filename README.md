@@ -1,69 +1,32 @@
-# Arun Kumar — Portfolio (React + Vite)
+# Vaddi Arun Kumar — Full-Stack Portfolio
 
-A premium, motion-rich personal portfolio for **Arun Kumar — Frontend Developer**.
-Built with React 18 + Vite and hand-written CSS (no UI framework). Features an
-animated particle background, scroll-reveal motion, animated counters, a typed
-role headline, magnetic tilt/spotlight hover, an animated live-dashboard mock,
-and a fully responsive layout.
+A cinematic, scroll-driven portfolio built with React + Vite, GSAP (ScrollTrigger, SplitText), Lenis smooth scrolling and a Three.js shader hero.
 
-## Tech
-
-- **React 18** + **Vite 5**
-- Custom CSS design system (`src/index.css`) — cyan/indigo/fuchsia on deep navy
-- Fonts: Space Grotesk · Plus Jakarta Sans · JetBrains Mono (Google Fonts)
-- Zero heavy runtime deps — motion is plain CSS + a small scroll-based hook
-
-## Getting started
+## Run it
 
 ```bash
 npm install
-npm run dev      # start the dev server (http://localhost:5173)
-npm run build    # production build → dist/
-npm run preview  # preview the production build
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # serve the build
 ```
 
-> Requires Node 18+.
+## Edit the content
 
-## Project structure
+Every word on the site lives in `src/data/profile.js` — experience, projects, stack, stats, contact links.
+The résumé download is `public/Vaddi_Arun_Kumar_Resume.pdf` and the portrait is `public/arun.webp`.
 
-```
-.
-├── index.html                 # Vite entry (loads Google Fonts)
-├── public/
-│   ├── profile-pic.png        # hero portrait — replace with your own
-│   └── favicon.svg
-└── src/
-    ├── main.jsx               # React root
-    ├── App.jsx                # composes all sections, runs useMotion()
-    ├── index.css              # full design system + all component styles
-    ├── data/
-    │   └── profile.js         # ← EDIT THIS to update all content (single source of truth)
-    ├── hooks/
-    │   └── useMotion.js        # scroll reveals, counters, nav, tilt, cursor glow
-    └── components/
-        ├── Background.jsx     # particle canvas + glow blobs + grid + progress bar
-        ├── Navbar.jsx
-        ├── Hero.jsx           # typed role headline + portrait
-        ├── Marquee.jsx
-        ├── About.jsx
-        ├── Skills.jsx
-        ├── Experience.jsx
-        ├── Projects.jsx       # featured IoT dashboard + project grid
-        ├── Certifications.jsx # top 6 + expandable "show all"
-        ├── Contact.jsx
-        ├── Footer.jsx
-        ├── BackToTop.jsx
-        ├── icons.jsx          # inline SVG icon components
-        └── RawSvg.jsx         # renders the category icon strings
-```
+## What's inside
 
-## Editing content
+| Scene | File |
+| --- | --- |
+| Preloader (letterbox shutters + counter) | `src/components/Preloader.jsx` |
+| Hero with WebGL noise orb | `src/components/Hero.jsx`, `HeroOrb.jsx` |
+| Manifesto, portrait, impact numbers | `src/components/Story.jsx` |
+| Pinned "one request, every layer" stack walk | `src/components/Stack.jsx` |
+| Horizontal project film strip with live mock UIs | `src/components/Work.jsx`, `Visuals.jsx` |
+| Experience chapters | `src/components/Experience.jsx` |
+| Education, certifications, contact, footer | `src/components/Finale.jsx` |
+| Nav, custom cursor, magnetic buttons, film grain | `src/components/Chrome.jsx` |
 
-Almost everything lives in **`src/data/profile.js`** — your name, contact details,
-roles, education, skills, experience, projects and certifications. Update there and
-the whole site reflects it. Swap `public/profile-pic.png` for your own photo.
-
-## Deploy
-
-Any static host works (Vercel, Netlify, GitHub Pages). Build with `npm run build`
-and deploy the `dist/` folder.
+Motion respects `prefers-reduced-motion`, the custom cursor turns off on touch devices, and the WebGL orb pauses when off-screen.
